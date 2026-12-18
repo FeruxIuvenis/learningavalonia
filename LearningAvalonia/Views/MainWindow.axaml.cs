@@ -6,6 +6,9 @@ namespace LearningAvalonia.Views;
 
 public partial class MainWindow : Window
 {
+    private decimal CelciusValue = 0;
+    private decimal FarenheitValue = 0;
+    
     public MainWindow()
     {
         InitializeComponent();
@@ -13,7 +16,8 @@ public partial class MainWindow : Window
     
     private void Button_OnClick(object? sender, RoutedEventArgs e)
     {
-        Debug.WriteLine("Click!");
+        CelciusValue = decimal.TryParse(CelciusInput.Text,  out var value) ? value : 0;
+        FarenheitValue = CelciusValue * 9 / 5 + 32;
+        FarenheitOutput.Text = FarenheitValue.ToString("0.##");
     }
-    
 }

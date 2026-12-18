@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Width="320" Height="560"
+        Width="1020" Height="560"
         d:DesignWidth="320" d:DesignHeight="260"
         x:Class="LearningAvalonia.Views.MainWindow"
         x:DataType="vm:MainViewModel"
@@ -28,9 +28,9 @@
               ColumnDefinitions="120, 100"
               RowDefinitions="Auto, Auto">
             <TextBlock Grid.Row="0" Grid.Column="0" Margin="10">Celsius</TextBlock>
-            <TextBox Grid.Row="0" Grid.Column="1" Margin="5" Text="0"/>
+            <TextBox Name="CelciusInput" Grid.Row="0" Grid.Column="1" Margin="5" Text="0"/>
             <TextBlock Grid.Row="1" Grid.Column="0" Margin="10">Fahrenheit</TextBlock>
-            <TextBox Grid.Row="1" Grid.Column="1" Margin="5" Text="0"/>
+            <TextBox Name="FarenheitOutput" Grid.Row="1" Grid.Column="1" Margin="5" Text="0"/>
         </Grid>
         <Button HorizontalAlignment="Center" Click="Button_OnClick">Calculate</Button>
     </StackPanel>
