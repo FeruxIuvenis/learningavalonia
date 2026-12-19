@@ -6,6 +6,7 @@
         mc:Ignorable="d"
         Width="1020" Height="560"
         d:DesignWidth="320" d:DesignHeight="260"
+        x:CompileBindings="True"
         x:Class="LearningAvalonia.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
@@ -28,10 +29,9 @@
               ColumnDefinitions="120, 100"
               RowDefinitions="Auto, Auto">
             <TextBlock Grid.Row="0" Grid.Column="0" Margin="10">Celsius</TextBlock>
-            <TextBox Name="CelciusInput" TextChanged="Text_Changed" Grid.Row="0" Grid.Column="1" Margin="5" Text="0"/>
+            <TextBox Name="CelciusInput" Grid.Row="0" Grid.Column="1" Margin="5" Text="{Binding Celcius, UpdateSourceTrigger=PropertyChanged}"/>
             <TextBlock Grid.Row="1" Grid.Column="0" Margin="10">Fahrenheit</TextBlock>
-            <TextBox IsReadOnly="True" Name="FarenheitOutput" Grid.Row="1" Grid.Column="1" Margin="5" Text="0"/>
+            <TextBox IsReadOnly="True" Name="FarenheitOutput" Grid.Row="1" Grid.Column="1" Margin="5" Text="{Binding Farenheit}"/>
         </Grid>
-        <Button HorizontalAlignment="Center" Click="Button_OnClick">Calculate</Button>
     </StackPanel>
 </Window>
