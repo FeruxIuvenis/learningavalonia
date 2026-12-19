@@ -20,4 +20,11 @@ public partial class MainWindow : Window
         FarenheitValue = CelciusValue * 9 / 5 + 32;
         FarenheitOutput.Text = FarenheitValue.ToString("0.##");
     }
+
+    private void Text_Changed(object? sender, TextChangedEventArgs e)
+    {
+        CelciusValue = decimal.TryParse(CelciusInput.Text,  out var value) ? value : 0;
+        FarenheitValue = CelciusValue * 9 / 5 + 32;
+        FarenheitOutput.Text = FarenheitValue.ToString("0.##");
+    }
 }

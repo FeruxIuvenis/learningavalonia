@@ -24,13 +24,13 @@
                        Text="Temperature Converter">
             </TextBlock>
         </Border>
-        <Grid ShowGridLines="True" Margin="5"
+        <Grid ShowGridLines="False" Margin="5"
               ColumnDefinitions="120, 100"
               RowDefinitions="Auto, Auto">
             <TextBlock Grid.Row="0" Grid.Column="0" Margin="10">Celsius</TextBlock>
-            <TextBox Name="CelciusInput" Grid.Row="0" Grid.Column="1" Margin="5" Text="0"/>
+            <TextBox Name="CelciusInput" TextChanged="Text_Changed" Grid.Row="0" Grid.Column="1" Margin="5" Text="0"/>
             <TextBlock Grid.Row="1" Grid.Column="0" Margin="10">Fahrenheit</TextBlock>
-            <TextBox Name="FarenheitOutput" Grid.Row="1" Grid.Column="1" Margin="5" Text="0"/>
+            <TextBox IsReadOnly="True" Name="FarenheitOutput" Grid.Row="1" Grid.Column="1" Margin="5" Text="0"/>
         </Grid>
         <Button HorizontalAlignment="Center" Click="Button_OnClick">Calculate</Button>
     </StackPanel>
