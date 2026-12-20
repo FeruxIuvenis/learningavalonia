@@ -16,22 +16,33 @@
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <StackPanel>
-        <Border Margin="5" CornerRadius="10" Background="LightBlue">
-            <TextBlock Margin="5"
-                       FontSize="24"
-                       Foreground="Blue"
-                       HorizontalAlignment="Center"
-                       Text="Temperature Converter">
-            </TextBlock>
-        </Border>
-        <Grid ShowGridLines="False" Margin="5"
-              ColumnDefinitions="120, 100"
-              RowDefinitions="Auto, Auto">
-            <TextBlock Grid.Row="0" Grid.Column="0" Margin="10">Celsius</TextBlock>
-            <TextBox Name="CelciusInput" Grid.Row="0" Grid.Column="1" Margin="5" Text="{Binding Celcius, UpdateSourceTrigger=PropertyChanged}"/>
-            <TextBlock Grid.Row="1" Grid.Column="0" Margin="10">Fahrenheit</TextBlock>
-            <TextBox IsReadOnly="True" Name="FarenheitOutput" Grid.Row="1" Grid.Column="1" Margin="5" Text="{Binding Farenheit}"/>
-        </Grid>
-    </StackPanel>
+    <TabbedPage>
+        <ContentPage Header="Tempreature Converter">
+            <StackPanel>
+                <Grid ShowGridLines="False" Margin="5"
+                      ColumnDefinitions="120, 100"
+                      RowDefinitions="Auto, Auto">
+                    <TextBlock Grid.Row="0" Grid.Column="0" Margin="10">Celsius</TextBlock>
+                    <TextBox Name="CelciusInput" Grid.Row="0" Grid.Column="1" Margin="5" Text="{Binding Celcius, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Grid.Row="1" Grid.Column="0" Margin="10">Fahrenheit</TextBlock>
+                    <TextBox IsReadOnly="True" Name="FarenheitOutput" Grid.Row="1" Grid.Column="1" Margin="5" Text="{Binding Farenheit}"/>
+                </Grid>
+            </StackPanel>
+        </ContentPage>
+        <ContentPage Header="Basic Calculator">
+            <Grid ShowGridLines="False" Margin="5"
+                  ColumnDefinitions="Auto, Auto, Auto, Auto, Auto"
+                  RowDefinitions="Auto, Auto, Auto, Auto">
+                <!-- output -->
+                <Border Grid.ColumnSpan="5" Background="DimGray" CornerRadius="10">
+                    <TextBlock 
+                        Padding="10"
+                        FontSize="24">0</TextBlock>
+                </Border>
+                
+                <!-- buttons -->
+                <Button Grid.Row="1">7</Button>
+            </Grid>
+        </ContentPage>
+    </TabbedPage>
 </Window>
