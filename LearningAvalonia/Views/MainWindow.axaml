@@ -10,7 +10,9 @@
         x:Class="LearningAvalonia.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="LearningAvalonia">
+        Title="LearningAvalonia"
+        
+        Styles="">
 
     <Design.DataContext>
         <vm:MainViewModel />
@@ -30,18 +32,59 @@
             </StackPanel>
         </ContentPage>
         <ContentPage Header="Basic Calculator">
-            <Grid ShowGridLines="False" Margin="5"
-                  ColumnDefinitions="Auto, Auto, Auto, Auto, Auto"
-                  RowDefinitions="Auto, Auto, Auto, Auto">
+            <Grid ShowGridLines="False"
+                  Margin="5"
+                  ColumnDefinitions="*, *, *, *"
+                  RowDefinitions="Auto, *, *, *, *"
+                  Width="600"
+                  RowSpacing="2"
+                  ColumnSpacing="2">
+
                 <!-- output -->
-                <Border Grid.ColumnSpan="5" Background="DimGray" CornerRadius="10">
-                    <TextBlock 
-                        Padding="10"
-                        FontSize="24">0</TextBlock>
+                <Border Grid.ColumnSpan="4"
+                        Background="DimGray"
+                        CornerRadius="10">
+                    <TextBlock Padding="10"
+                               FontSize="96"
+                               FlowDirection="RightToLeft">0</TextBlock>
                 </Border>
-                
+
                 <!-- buttons -->
-                <Button Grid.Row="1">7</Button>
+                <Button Classes="calc-button calculator-number"
+                        Grid.Row="1" Grid.Column="0">7</Button>
+                <Button Classes="calc-button calculator-number"
+                        Grid.Row="1" Grid.Column="1">8</Button>
+                <Button Classes="calc-button calculator-number"
+                        Grid.Row="1" Grid.Column="2">9</Button>
+                <Button Classes="calc-button calculator-operator"
+                        Grid.Row="1" Grid.Column="3">/</Button>
+
+                <Button Classes="calc-button calculator-number"
+                        Grid.Row="2" Grid.Column="0">4</Button>
+                <Button Classes="calc-button calculator-number"
+                        Grid.Row="2" Grid.Column="1">5</Button>
+                <Button Classes="calc-button calculator-number"
+                        Grid.Row="2" Grid.Column="2">6</Button>
+                <Button Classes="calc-button calculator-operator"
+                        Grid.Row="2" Grid.Column="3">*</Button>
+
+                <Button Classes="calc-button calculator-number"
+                        Grid.Row="3" Grid.Column="0">1</Button>
+                <Button Classes="calc-button calculator-number"
+                        Grid.Row="3" Grid.Column="1">2</Button>
+                <Button Classes="calc-button calculator-number"
+                        Grid.Row="3" Grid.Column="2">3</Button>
+                <Button Classes="calc-button calculator-operator"
+                        Grid.Row="3" Grid.Column="3">-</Button>
+
+                <Button Classes="calc-button calculator-c"
+                        Grid.Row="4" Grid.Column="0">C</Button>
+                <Button Classes="calc-button calculator-number"
+                        Grid.Row="4" Grid.Column="1">0</Button>
+                <Button Classes="calc-button calculator-equal"
+                        Grid.Row="4" Grid.Column="2">=</Button>
+                <Button Classes="calc-button calculator-operator"
+                        Grid.Row="4" Grid.Column="3">+</Button>
             </Grid>
         </ContentPage>
     </TabbedPage>
