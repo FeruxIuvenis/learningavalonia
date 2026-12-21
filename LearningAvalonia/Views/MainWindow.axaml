@@ -19,15 +19,15 @@
     </Design.DataContext>
 
     <TabbedPage>
-        <ContentPage Header="Tempreature Converter">
+        <ContentPage Header="Temperature Converter">
             <StackPanel>
                 <Grid ShowGridLines="False" Margin="5"
                       ColumnDefinitions="120, 100"
                       RowDefinitions="Auto, Auto">
                     <TextBlock Grid.Row="0" Grid.Column="0" Margin="10">Celsius</TextBlock>
-                    <TextBox Name="CelciusInput" Grid.Row="0" Grid.Column="1" Margin="5" Text="{Binding Celcius, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBox Name="CelciusInput" Grid.Row="0" Grid.Column="1" Margin="5" Text="{Binding TemperatureConverter.Celcius, UpdateSourceTrigger=PropertyChanged}"/>
                     <TextBlock Grid.Row="1" Grid.Column="0" Margin="10">Fahrenheit</TextBlock>
-                    <TextBox IsReadOnly="True" Name="FarenheitOutput" Grid.Row="1" Grid.Column="1" Margin="5" Text="{Binding Farenheit}"/>
+                    <TextBox IsReadOnly="True" Name="FarenheitOutput" Grid.Row="1" Grid.Column="1" Margin="5" Text="{Binding TemperatureConverter.Farenheit}"/>
                 </Grid>
             </StackPanel>
         </ContentPage>
