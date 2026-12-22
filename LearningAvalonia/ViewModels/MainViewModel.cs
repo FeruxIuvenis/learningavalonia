@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using LearningAvalonia.Models;
 
 namespace LearningAvalonia.ViewModels;
 
@@ -9,7 +10,8 @@ public partial class MainViewModel : ViewModelBase
 
     public MainViewModel()
     {
-        TemperatureConverter = new TemperatureConverterViewModel();
-        BasicCalculator = new BasicCalculatorViewModel();
+        var model = new MainModel();
+        TemperatureConverter = new TemperatureConverterViewModel(model.TemperatureConverter);
+        BasicCalculator = new BasicCalculatorViewModel(model.BasicCalculator);
     }
 }
