@@ -49,7 +49,7 @@ public partial class BasicCalculatorViewModel : ViewModelBase
     [RelayCommand]
     private void Clear()
     {
-        Display = string.Empty;
+        Display = "0";
         _left = null;
         _startNewNumber = true;
     }

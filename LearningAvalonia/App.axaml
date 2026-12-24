@@ -10,10 +10,6 @@
     </Application.DataTemplates>
 
     <Application.Styles>
-        <Fluent2Theme />
-    </Application.Styles>
-
-    <Application.Styles>
         <Fluent2Theme/>
         <StyleInclude Source="avares://LearningAvalonia/Styles/CalculatorButtonStyle.axaml" />
     </Application.Styles>
